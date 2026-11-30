@@ -129,6 +129,9 @@ section { scroll-margin-top: calc(var(--nav) + 8px); padding-top: 40px; }
 .card.sold .name, .card.sold .price { color: var(--muted); }
 .card.sold .name { text-decoration: line-through; text-decoration-thickness: 1px; }
 .card.sold .size { opacity: .55; }
+.card.out .tile img { filter: grayscale(1); opacity: .45; }
+.card.out .name, .card.out .price { color: var(--muted); }
+.flag.so { background: var(--bg); color: var(--fg); border: 0 solid var(--line); border-width: 0 1px 1px 0; }
 .info { padding-top: 14px; display: flex; flex-direction: column; gap: 2px; }
 .brand { color: var(--muted); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; }
 .name { font-weight: 500; font-size: 14.5px; line-height: 1.3; text-wrap: balance; }
@@ -231,7 +234,7 @@ section { scroll-margin-top: calc(var(--nav) + 8px); padding-top: 40px; }
   ];
   var ITEMS = [
     { id: "jaded-devoted", cat: 0, brand: "Jaded London", name: "The Devoted Hoodie, Red Washed Distressed", size: "XL", price: "$162", was: "$180", tag: "10% off", sale: true, url: "https://jadedldn.com/en-us/products/red-washed-distressed-the-devoted-hoodie?variant=56542092951931" },
-    { id: "akimbo-zip", top: true, cat: 0, brand: "Akimbo", name: "Watch Peeker Zip-Up Hoodie, Sun Faded Black", size: "XXL", price: "$200", was: "$250", tag: "20% off sitewide", sale: true, url: "https://akimbo.us/products/akimbo?variant=42050269610032" },
+    { id: "akimbo-zip", top: true, out: true, cat: 0, brand: "Akimbo", name: "Watch Peeker Zip-Up Hoodie, Sun Faded Black", size: "XXL", price: "$200", was: "$250", tag: "20% off sitewide", sale: true, url: "https://akimbo.us/products/akimbo?variant=42050269610032" },
     { id: "stussy-thermal-hoodie", cat: 0, brand: "Stüssy", name: "Lightweight Thermal Hoodie, Camo", size: "XL", price: "$140", url: "https://share.google/zgO9FJLGTaMzekZrw" },
     { id: "stussy-thermal-bone", cat: 0, brand: "Stüssy", name: "Basic Stüssy Thermal, Bone", size: "L", price: "$80", url: "https://www.stussy.com/collections/thermals/products/1140356-basic-stussy-thermal-bone?variant=40337334567008" },
     { id: "thrillsoul-nyc", cat: 0, brand: "Thrillsoul", name: "NYC Exclusive Hoodie", size: "XL", price: "$72.25", was: "$85", tag: "15% off Black Friday", sale: true, url: "https://share.google/BCGZnhxWrMwd79VXV" },
@@ -261,12 +264,12 @@ section { scroll-margin-top: calc(var(--nav) + 8px); padding-top: 40px; }
 
   function cardHtml(it, n) {
     var sold = isSold(it);
-    var open = sold ? '<div class="card sold" aria-label="Already bought: ' + esc(it.name) + '"' : '<a class="card" href="' + esc(it.url) + '" target="_blank" rel="noopener"';
+    var open = sold ? '<div class="card sold" aria-label="Already bought: ' + esc(it.name) + '"' : '<a class="card' + (it.out ? " out" : "") + '" href="' + esc(it.url) + '" target="_blank" rel="noopener"';
     var close = sold ? "</div>" : "</a>";
     return "<li>" + open + ' style="--stag:' + ((n % 4) * 60) + 'ms">' +
       '<div class="tile"><img src="img/' + (it.img || it.id + '.v2') + '.webp" alt="' + esc(it.brand + " " + it.name) + '" width="260" height="260" ' + (n < 4 ? 'loading="eager"' : 'loading="lazy"') + ' decoding="async">' +
       (sold ? '<span class="flag got"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 6.4l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bought</span>'
-            : (it.tag ? '<span class="flag">' + esc(it.tag) + "</span>" : "") + (it.top ? '<span class="flag top"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M6 1l1.5 3.2 3.5.4-2.6 2.4.7 3.5L6 8.7 2.9 10.5l.7-3.5L1 4.6l3.5-.4z" fill="currentColor"/></svg>Top pick</span>' : "") + '<span class="go">View item</span>') + "</div>" +
+            : (it.out ? '<span class="flag so">Sold out</span>' : it.tag ? '<span class="flag">' + esc(it.tag) + "</span>" : "") + (it.top ? '<span class="flag top"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M6 1l1.5 3.2 3.5.4-2.6 2.4.7 3.5L6 8.7 2.9 10.5l.7-3.5L1 4.6l3.5-.4z" fill="currentColor"/></svg>Top pick</span>' : "") + '<span class="go">View item</span>') + "</div>" +
       '<div class="info"><span class="brand">' + esc(it.brand) + '</span><span class="name">' + esc(it.name) + "</span>" +
       '<div class="row"><span class="price">' + esc(it.price) + (it.was && !sold ? '<span class="was">' + esc(it.was) + "</span>" : "") + "</span>" +
       (it.size ? '<span class="size">Size ' + esc(it.size) + "</span>" : "") + "</div>" +
