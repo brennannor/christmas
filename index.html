@@ -115,6 +115,7 @@ section { scroll-margin-top: calc(var(--nav) + 8px); padding-top: 40px; }
   .card.in:hover .tile::after { opacity: .55; transform: scaleX(.88); }
 }
 .flag { position: absolute; z-index: 2; top: 0; left: 0; font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: var(--on-ink); padding: 4px 8px; }
+.flag.top { top: 0; left: auto; right: 0; display: inline-flex; align-items: center; gap: 5px; background: var(--bg); color: var(--fg); border: 0 solid var(--line); border-width: 0 0 1px 1px; }
 .flag.got { display: inline-flex; align-items: center; gap: 6px; background: var(--bg); color: var(--fg); border: 0 solid var(--line); border-width: 0 1px 1px 0; }
 .flag.got svg path { stroke-dasharray: 12; stroke-dashoffset: 12; }
 .card.in .flag.got svg path { animation: chk .6s var(--ease) .35s forwards; }
@@ -230,7 +231,7 @@ section { scroll-margin-top: calc(var(--nav) + 8px); padding-top: 40px; }
   ];
   var ITEMS = [
     { id: "jaded-devoted", cat: 0, brand: "Jaded London", name: "The Devoted Hoodie, Red Washed Distressed", size: "XL", price: "$162", was: "$180", tag: "10% off", sale: true, url: "https://jadedldn.com/en-us/products/red-washed-distressed-the-devoted-hoodie?variant=56542092951931" },
-    { id: "akimbo-peeker", cat: 0, brand: "Akimbo", name: "Watch Peeker Hoodie, Sun Faded Black", size: "XXL", price: "$192", was: "$240", tag: "20% off sitewide", sale: true, url: "https://akimbo.us/products/akimbo-watch-peeker-hoodie-sun-faded-black?variant=42050328657968" },
+    { id: "akimbo-peeker", top: true, cat: 0, brand: "Akimbo", name: "Watch Peeker Hoodie, Sun Faded Black", size: "XXL", price: "$192", was: "$240", tag: "20% off sitewide", sale: true, url: "https://akimbo.us/products/akimbo-watch-peeker-hoodie-sun-faded-black?variant=42050328657968" },
     { id: "stussy-thermal-hoodie", cat: 0, brand: "Stüssy", name: "Lightweight Thermal Hoodie, Camo", size: "XL", price: "$140", url: "https://share.google/zgO9FJLGTaMzekZrw" },
     { id: "stussy-thermal-bone", cat: 0, brand: "Stüssy", name: "Basic Stüssy Thermal, Bone", size: "L", price: "$80", url: "https://www.stussy.com/collections/thermals/products/1140356-basic-stussy-thermal-bone?variant=40337334567008" },
     { id: "thrillsoul-nyc", cat: 0, brand: "Thrillsoul", name: "NYC Exclusive Hoodie", size: "XL", price: "$72.25", was: "$85", tag: "15% off Black Friday", sale: true, url: "https://share.google/BCGZnhxWrMwd79VXV" },
@@ -242,7 +243,7 @@ section { scroll-margin-top: calc(var(--nav) + 8px); padding-top: 40px; }
     { id: "needles-hd", cat: 1, brand: "Needles", name: "Deconstructed H.D. Sweat Pant, Heather Grey", size: "L", price: "$358", url: "https://uptherestore.com/products/needles-deconstructed-h-d-sweat-pant-heather-grey" },
     { id: "elwood-core", cat: 1, brand: "Elwood", name: "USA Core Sweatpant", size: "L", price: "$66.50", was: "$95", tag: "30% off", sale: true, url: "https://elwoodclothing.com/products/usa-core-sweatpant" },
     { id: "hike-room", cat: 2, brand: "Hike Room", name: "Ever Rest, Dark Shadow", size: "11", price: "$150", url: "https://hike-room.com/products/ever-rest-dark-shadow?variant=54816614678851" },
-    { id: "mm6-bracelet", cat: 2, brand: "MM6 Maison Margiela", name: "Classic Chain Bracelet", size: "M", price: "$324", was: "$360", tag: "10% off", ends: "Free shipping ends tonight, 11:59 PM ET", sale: true, url: "https://www.ssense.com/en-us/men/product/mm6-maison-margiela/classic-chain-bracelet/19363971" },
+    { id: "mm6-bracelet", top: true, cat: 2, brand: "MM6 Maison Margiela", name: "Classic Chain Bracelet", size: "M", price: "$324", was: "$360", tag: "10% off", ends: "Free shipping ends tonight, 11:59 PM ET", sale: true, url: "https://www.ssense.com/en-us/men/product/mm6-maison-margiela/classic-chain-bracelet/19363971" },
     { id: "airpods-max", cat: 4, brand: "Apple", name: "AirPods Max (USB-C), Midnight", price: "$442", was: "$550", tag: "Cyber Monday deal", ends: "Deal ends Mon Nov 30", sale: true, url: "https://share.google/tpRdXhonqE3dQD1I6" },
     { id: "parallettes", cat: 4, brand: "Driven", name: "Beech Wood Parallettes", price: "$64.99", url: "https://share.google/g29OEz98P0tCkDXeW" },
     { id: "based-spray", cat: 4, brand: "Based", name: "Skin Revival Spray", price: "From $18", tag: "Buy one, get one", ends: "Ends Dec 2, 12:00 AM PT", sale: true, url: "https://share.google/8J3sWiXTuH5pI8y0c" }
@@ -265,7 +266,7 @@ section { scroll-margin-top: calc(var(--nav) + 8px); padding-top: 40px; }
     return "<li>" + open + ' style="--stag:' + ((n % 4) * 60) + 'ms">' +
       '<div class="tile"><img src="img/' + (it.img || it.id + '.v2') + '.webp" alt="' + esc(it.brand + " " + it.name) + '" width="260" height="260" ' + (n < 4 ? 'loading="eager"' : 'loading="lazy"') + ' decoding="async">' +
       (sold ? '<span class="flag got"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 6.4l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bought</span>'
-            : (it.tag ? '<span class="flag">' + esc(it.tag) + "</span>" : "") + '<span class="go">View item</span>') + "</div>" +
+            : (it.tag ? '<span class="flag">' + esc(it.tag) + "</span>" : "") + (it.top ? '<span class="flag top"><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M6 1l1.5 3.2 3.5.4-2.6 2.4.7 3.5L6 8.7 2.9 10.5l.7-3.5L1 4.6l3.5-.4z" fill="currentColor"/></svg>Top pick</span>' : "") + '<span class="go">View item</span>') + "</div>" +
       '<div class="info"><span class="brand">' + esc(it.brand) + '</span><span class="name">' + esc(it.name) + "</span>" +
       '<div class="row"><span class="price">' + esc(it.price) + (it.was && !sold ? '<span class="was">' + esc(it.was) + "</span>" : "") + "</span>" +
       (it.size ? '<span class="size">Size ' + esc(it.size) + "</span>" : "") + "</div>" +
@@ -280,7 +281,7 @@ section { scroll-margin-top: calc(var(--nav) + 8px); padding-top: 40px; }
     SECTIONS.forEach(function (s) {
       var rows = s.id === "bought"
         ? (saleOnly ? [] : ITEMS.filter(isSold))
-        : ITEMS.filter(function (i) { return i.cat === s.cat && !isSold(i) && (!saleOnly || i.sale); });
+        : ITEMS.filter(function (i) { return i.cat === s.cat && !isSold(i) && (!saleOnly || i.sale); }).sort(function (a, b) { return (b.top ? 1 : 0) - (a.top ? 1 : 0); });
       if (!rows.length) return;
       var count = s.id === "bought" ? rows.length + " bought" : rows.length + (rows.length === 1 ? " piece" : " pieces");
       html += '<section id="' + s.id + '"><div class="head"><h2><i>' + esc(s.title) + "</i></h2><span>" + count + '</span></div><ul class="grid">' + rows.map(cardHtml).join("") + "</ul></section>";
